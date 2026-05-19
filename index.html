@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Tetris</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="game-container">
+  <div id="hud">
+    <div class="hud-item">
+      <span class="hud-label">Score</span>
+      <span class="hud-value" id="hud-score">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">Level</span>
+      <span class="hud-value" id="hud-level">1</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">Lines</span>
+      <span class="hud-value" id="hud-lines">0</span>
+    </div>
+  </div>
+  <div id="main-area">
+    <div id="side-panel" style="order: 0;">
+      <span class="side-label">Hold</span>
+      <canvas id="hold-canvas"></canvas>
+    </div>
+    <div id="board-wrapper">
+      <canvas id="board-canvas"></canvas>
+    </div>
+    <div id="side-panel" style="order: 2;">
+      <span class="side-label">Next</span>
+      <canvas id="next-canvas"></canvas>
+    </div>
+    <div id="line-clear-flash"></div>
+    <div id="overlay">
+      <h1>Tetris</h1>
+      <p id="overlay-msg">One-handed play</p>
+      <button id="overlay-btn">Start</button>
+    </div>
+  </div>
+  <div id="controls">
+    <div id="d-pad">
+      <div class="dpad-btn dpad-empty"></div>
+      <button class="dpad-btn" data-dir="up" title="Rotate CCW">↶</button>
+      <div class="dpad-btn dpad-empty"></div>
+      <button class="dpad-btn" data-dir="left" title="Move Left">◄</button>
+      <button class="dpad-btn" data-dir="down" title="Hard Drop">▼</button>
+      <button class="dpad-btn" data-dir="right" title="Move Right">►</button>
+    </div>
+    <button id="rotate-btn" title="Rotate CW">R</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+}
+</script>
+</body>
+</body>
+</html>
